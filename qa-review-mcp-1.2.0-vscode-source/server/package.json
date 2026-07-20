@@ -1,0 +1,50 @@
+{
+  "name": "qa-review-mcp",
+  "version": "1.2.0",
+  "description": "Figma-first deterministic browser visual QA MCP server with baseline storage and pixel-diff review tools.",
+  "type": "module",
+  "bin": {
+    "qa-review-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist/browser.js",
+    "dist/config.js",
+    "dist/diff.js",
+    "dist/figma.js",
+    "dist/index.js",
+    "dist/review.js",
+    "dist/schemas.js",
+    "dist/store-baseline.js",
+    "qa-baselines.schema.json",
+    "qa-baselines.example.json",
+    "mcp-config.example.json",
+    "examples",
+    "CHANGELOG.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('node:fs').chmodSync('dist/index.js', 0o755)\"",
+    "check": "tsc -p tsconfig.json --noEmit",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "test": "npm run build && node --test dist/**/*.test.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "pixelmatch": "7.2.0",
+    "playwright": "1.61.1",
+    "pngjs": "7.0.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@types/node": "24.0.10",
+    "@types/pngjs": "6.0.5",
+    "tsx": "4.20.3",
+    "typescript": "5.8.3"
+  },
+  "license": "MIT"
+}

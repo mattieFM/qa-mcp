@@ -1,0 +1,5 @@
+[mcp_servers.qaReview]
+command = "node"
+args = ["/absolute/path/to/qa-review-mcp/dist/index.js"]
+cwd = "/absolute/path/to/your-project"
+env = { QA_BASELINES_FILE = "/absolute/path/to/your-project/qa-baselines.json", QA_ALLOWED_HOSTS = "localhost,127.0.0.1", QA_REQUIRE_FIGMA_BASELINES = "1" }

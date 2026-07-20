@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://qa-review.local/schemas/qa-baselines.schema.json",
+  "title": "QA Review MCP baseline manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "routes"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaults": {
+      "$ref": "#/$defs/options"
+    },
+    "routes": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/route"
+      }
+    }
+  },
+  "$defs": {
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16384
+        }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "viewport": {
+          "$ref": "#/$defs/viewport"
+        },
+        "fullPage": {
+          "type": "boolean"
+        },
+        "waitUntil": {
+          "enum": [
+            "load",
+            "domcontentloaded",
+            "networkidle"
+          ]
+        },
+        "waitForSelector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 120000
+        },
+        "settleMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "pixelThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxDiffPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxRegions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "maskSelectors": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "colorScheme": {
+          "enum": [
+            "light",
+            "dark",
+            "no-preference"
+          ]
+        },
+        "reducedMotion": {
+          "enum": [
+            "reduce",
+            "no-preference"
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2
+        },
+        "timezoneId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userAgent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ignoreHTTPSErrors": {
+          "type": "boolean"
+        }
+      }
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "baseline"
+      ],
+      "properties": {
+        "viewport": {
+          "$ref": "#/$defs/viewport"
+        },
+        "fullPage": {
+          "type": "boolean"
+        },
+        "waitUntil": {
+          "enum": [
+            "load",
+            "domcontentloaded",
+            "networkidle"
+          ]
+        },
+        "waitForSelector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 120000
+        },
+        "settleMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 30000
+        },
+        "pixelThreshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "maxDiffPercent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "maxRegions": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "maskSelectors": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "colorScheme": {
+          "enum": [
+            "light",
+            "dark",
+            "no-preference"
+          ]
+        },
+        "reducedMotion": {
+          "enum": [
+            "reduce",
+            "no-preference"
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2
+        },
+        "timezoneId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "userAgent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ignoreHTTPSErrors": {
+          "type": "boolean"
+        },
+        "baseline": {
+          "type": "string",
+          "minLength": 1
+        },
+        "baselineSource": {
+          "$ref": "#/$defs/baselineSource"
+        }
+      }
+    },
+    "baselineSource": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/figmaMcpSource"
+        },
+        {
+          "$ref": "#/$defs/legacyFigmaSource"
+        }
+      ]
+    },
+    "figmaMcpSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "provider",
+        "figmaUrl",
+        "fileKey",
+        "nodeId",
+        "format",
+        "delivery",
+        "storedAt",
+        "sha256",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "provider": {
+          "const": "figma-mcp"
+        },
+        "figmaUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fileKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "const": "png"
+        },
+        "delivery": {
+          "enum": [
+            "inline-base64",
+            "temporary-url"
+          ]
+        },
+        "assetHost": {
+          "type": "string",
+          "minLength": 1
+        },
+        "storedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "legacyFigmaSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "deprecated": true,
+      "required": [
+        "provider",
+        "figmaUrl",
+        "fileKey",
+        "nodeId",
+        "format",
+        "scale",
+        "contentsOnly",
+        "useAbsoluteBounds",
+        "fetchedAt",
+        "sha256",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "provider": {
+          "const": "figma"
+        },
+        "figmaUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "fileKey": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "format": {
+          "const": "png"
+        },
+        "scale": {
+          "const": 1
+        },
+        "contentsOnly": {
+          "const": true
+        },
+        "useAbsoluteBounds": {
+          "const": false
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fetchedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    }
+  }
+}

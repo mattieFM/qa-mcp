@@ -1,0 +1,6 @@
+{
+  "url": "/ui",
+  "figmaUrl": "https://www.figma.com/design/AbCdEf1234/App?node-id=12-34",
+  "pngBase64": "<exact PNG base64 returned by Figma MCP get_screenshot>",
+  "overwrite": false
+}

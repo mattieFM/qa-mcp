@@ -1,0 +1,19 @@
+{
+  "$schema": "./qa-baselines.schema.json",
+  "defaults": {
+    "viewport": { "width": 1440, "height": 900 },
+    "fullPage": false,
+    "waitUntil": "domcontentloaded",
+    "timeoutMs": 15000,
+    "settleMs": 250,
+    "pixelThreshold": 0.1,
+    "maxDiffPercent": 0.1,
+    "maxRegions": 8,
+    "colorScheme": "light",
+    "reducedMotion": "reduce",
+    "locale": "en-US",
+    "timezoneId": "UTC",
+    "maskSelectors": []
+  },
+  "routes": {}
+}

@@ -1,0 +1,19 @@
+{
+  "url": "http://localhost:8080/ui",
+  "headers": {
+    "Authorization": "Bearer <token>"
+  },
+  "localStorage": {
+    "featureFlags": "{\"newNavigation\":true}"
+  },
+  "sessionStorage": {
+    "qaMode": "true"
+  },
+  "cookies": [
+    {
+      "name": "session",
+      "value": "<session-value>",
+      "url": "http://localhost:8080"
+    }
+  ]
+}

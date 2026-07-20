@@ -1,0 +1,133 @@
+{
+  "name": "qa-review-mcp",
+  "displayName": "QA Review MCP",
+  "description": "Figma-first deterministic browser visual QA tools for GitHub Copilot and Codex.",
+  "version": "1.2.0",
+  "publisher": "qa-review",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.104.0"
+  },
+  "categories": [
+    "Testing",
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "visual testing",
+    "figma",
+    "copilot",
+    "codex",
+    "pixel diff"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:qaReview.configureCodex",
+    "onCommand:qaReview.verifySetup",
+    "onCommand:qaReview.openManifest",
+    "onCommand:qaReview.installChromium"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "QA Review launches a local browser and writes approved baseline files."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "QA Review requires a local or remote filesystem-backed workspace."
+    }
+  },
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "qaReview",
+        "label": "QA Review MCP"
+      }
+    ],
+    "commands": [
+      {
+        "command": "qaReview.configureCodex",
+        "title": "QA Review: Configure Codex for This Workspace",
+        "category": "QA Review"
+      },
+      {
+        "command": "qaReview.verifySetup",
+        "title": "QA Review: Verify MCP Setup",
+        "category": "QA Review"
+      },
+      {
+        "command": "qaReview.openManifest",
+        "title": "QA Review: Open Baseline Manifest",
+        "category": "QA Review"
+      },
+      {
+        "command": "qaReview.installChromium",
+        "title": "QA Review: Install Playwright Chromium",
+        "category": "QA Review"
+      }
+    ],
+    "configuration": {
+      "title": "QA Review",
+      "properties": {
+        "qaReview.baseUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "scope": "resource",
+          "description": "Base URL used when QA_REVIEW or QA_STORE_BASELINE receives a path such as /ui."
+        },
+        "qaReview.allowedHosts": {
+          "type": "string",
+          "default": "localhost,127.0.0.1,::1,[::1]",
+          "scope": "resource",
+          "description": "Comma-separated browser target and navigation host allowlist."
+        },
+        "qaReview.manifestPath": {
+          "type": "string",
+          "default": "qa-baselines.json",
+          "scope": "resource",
+          "description": "Workspace-relative baseline manifest path. Paths outside the active workspace are rejected."
+        },
+        "qaReview.baselinesDirectory": {
+          "type": "string",
+          "default": "baselines",
+          "scope": "resource",
+          "description": "Workspace-relative directory for content-addressed baseline PNGs. Paths outside the active workspace are rejected."
+        },
+        "qaReview.browserExecutable": {
+          "type": "string",
+          "default": "",
+          "scope": "machine-overridable",
+          "description": "Optional absolute Chromium or Chrome executable path. Leave blank for auto-detection."
+        },
+        "qaReview.requireFigmaBaselines": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "description": "Reject QA_REVIEW baselines that do not have recorded Figma provenance."
+        },
+        "qaReview.allowPrivateBaselineUrls": {
+          "type": "boolean",
+          "default": false,
+          "scope": "resource",
+          "description": "Allow QA_STORE_BASELINE to download temporary PNG URLs resolving to private hosts. Prefer inline base64."
+        },
+        "qaReview.codexNodePath": {
+          "type": "string",
+          "default": "node",
+          "scope": "machine-overridable",
+          "description": "Node.js 20+ executable used by Codex to launch the bundled MCP server."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "node scripts/package.js"
+  },
+  "icon": "media/icon.png"
+}
